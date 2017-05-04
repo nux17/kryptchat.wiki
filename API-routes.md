@@ -1,5 +1,4 @@
 
-***
 # Kryptchat API routes
 
 All routes are using JSON as input and formatting responses as JSON.
