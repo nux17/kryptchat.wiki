@@ -1,175 +1,228 @@
-Kryptchat API routes
+# Kryptchat API routes
 
 All routes are using JSON as input and formatting responses as JSON.
-All routes yields 405 METHOD_NOT_ALLOWED on unhandled methods.
 
-Authorization is provided by JWT added to the “Authorization” header.
-Messages:
-/messages:
-Auth. requested? YES
+All routes yields 405 METHOD\_NOT\_ALLOWED on unhandled methods.
+
+Authorization is provided by JWT added to the &quot;Authorization&quot; header.
+
+## Messages:
+
+- --/messages:
+
+Auth. requested? **YES**
+
 Available methods: GET, POST
 
-POST: Send a message
-	Parameters: 
-username: recipient’s username
-message_body: message body
+**POST** : Send a message
 
-	Server’s check if recipient is a sender’s contact
-	Return codes:
-403 FORBIDDEN: Recipient isn’t a sender’s contact
-400 BAD_REQUEST: Message isn’t valid
-200 OK: Message sent
+  **Parameters** :
 
-		GET: Get unread messages
+- --username: recipient&#39;s username
+- --message\_body: message body
 
-	Server’s set read status of retrieved messages to TRUE
-	
-	Parameters:
-contact: username to fect messages from
+ Server&#39;s check if recipient is a sender&#39;s contact
 
-	Return codes:
-200 OK: Message list
-			
-			Return format: JSON list
-timestamp: message sent time
-user_from_name: sender’s nickname
-user_from_id: sender’s uuid
-user_to_name: recipient’s nickname
-read: boolean on read flag
-message_body: encrypted message
+  **Return codes** :
 
-/get-all-messages:
-Auth. requested? YES
+- --403 FORBIDDEN: Recipient isn&#39;t a sender&#39;s contact
+- --400 BAD\_REQUEST: Message isn&#39;t valid
+- --200 OK: Message sent
+
+   **GET** : Get unread messages
+
+ Server&#39;s set read status of retrieved messages to TRUE
+
+**        Parameters:**
+
+- --contact: username to fect messages from
+
+  **Return codes** :
+
+- --200 OK: Message list
+
+    **Return format:** JSON list
+
+- --timestamp: message sent time
+- --user\_from\_name: sender&#39;s nickname
+- --user\_from\_id: sender&#39;s uuid
+- --user\_to\_name: recipient&#39;s nickname
+- --read: boolean on read flag
+- --message\_body: encrypted message
+
+- --/get-all-messages:
+
+Auth. requested? **YES**
+
 Available methods: GET
 
-	GET: Get all messages
+  **GET** : Get all messages
 
-	Server’s set read status of retrieved messages to TRUE
-	
-	Parameters:
-contact: username to fect messages from
+ Server&#39;s set read status of retrieved messages to TRUE
 
-	Return codes:
-200 OK: Message list
-			
+**        Parameters:**
 
-			Return format: JSON list
-timestamp: message sent time
-user_from_name: sender’s nickname
-user_from_id: sender’s uuid
-user_to_name: recipient’s nickname
-read: boolean on read flag
-message_body: encrypted message
-Contacts
+- --contact: username to fect messages from
 
-/requests:
-Auth. requested? YES
+  **Return codes** :
+
+- --200 OK: Message list
+
+
+
+    **Return format:** JSON list
+
+- --timestamp: message sent time
+- --user\_from\_name: sender&#39;s nickname
+- --user\_from\_id: sender&#39;s uuid
+- --user\_to\_name: recipient&#39;s nickname
+- --read: boolean on read flag
+- --message\_body: encrypted message
+
+## Contacts
+
+- --/requests:
+
+Auth. requested? **YES**
+
 Available methods: GET, POST
 
-	GET: Get pending contact requests
+  **GET** : Get pending contact requests
 
-	Return codes:
-200 OK: Requests list
-			
+  **Return codes** :
 
-			Return format: JSON list
-username: contact’s username
-id: contact’s uuid
+- --200 OK: Requests list
 
-	POST: Send a contact request
 
-Parameters:
-username: contact username
 
-			Return codes:
-404 NON_FOUND: contact not found
-200 OK: request sent
+    **Return format:** JSON list
 
-/contacts:
-Auth. requested? YES
+- --username: contact&#39;s username
+- --id: contact&#39;s uuid
+
+  **POST:** Send a contact request
+
+**Parameters:**
+
+- --username: contact username
+
+    **Return codes** :
+
+- --404 NON\_FOUND: contact not found
+
+- --200 OK: request sent
+
+- --/contacts:
+
+Auth. requested? **YES**
+
 Available methods: GET, POST, DELETE
 
-	GET: Get contacts
+  **GET** : Get contacts
 
-	Return codes:
-200 OK: Contacts list
-			
+  **Return codes** :
 
-			Return format: JSON list
-username: contact’s username
-id: contact’s uuid
+- --200 OK: Contacts list
 
-	POST: Accept a contact request
 
-Server’s clears request from user and add related contact on the two users
-Parameters:
-id: contact’s uuid
 
-			Return codes:
-401 UNAUTHORIZED: user not in requests
-400 BAD_REQUEST: user unknown
-200 OK: contact added
+    **Return format:** JSON list
 
-	DELETE: Deletes a contact
+- --username: contact&#39;s username
+- --id: contact&#39;s uuid
+
+  **POST:** Accept a contact request
+
+Server&#39;s clears request from user and add related contact on the two users
+
+**Parameters:**
+
+- --id: contact&#39;s uuid
+
+    **Return codes** :
+
+- --401 UNAUTHORIZED: user not in requests
+- --400 BAD\_REQUEST: user unknown
+
+- --200 OK: contact added
+
+  **DELETE** : Deletes a contact
 
 Servers remove contact on both ways
-Parameters:
-id: contact’s uuid
 
-			Return codes:
-400 BAD_REQUEST: users not friends
-200 OK: contact removed
+**Parameters:**
 
-RSA
-	/rsa:
-Auth. requested? YES
+- --id: contact&#39;s uuid
+
+    **Return codes** :
+
+- --400 BAD\_REQUEST: users not friends
+
+- --200 OK: contact removed
+
+## RSA
+
+ /rsa:
+
+Auth. requested? **YES**
+
 Available methods: POST
 
-	POST: Update (encrypted) RSA key
+  **POST:** Update (encrypted) RSA key
 
-Parameters:
-rsa: RSA public key as plain text
+**Parameters:**
 
-			Return codes:
-200 OK: RSA key updated
+- --rsa: RSA public key as plain text
 
-Auth
+    **Return codes** :
 
-	/signup:
-Auth. requested? NO
+- --200 OK: RSA key updated
+
+## Auth
+
+ /signup:
+
+Auth. requested? **NO**
+
 Available methods: POST
 
-	POST: Create an account
+  **POST:** Create an account
 
-Parameters:
-username: chosen username
-password: chosen password
+**Parameters:**
 
-			Return codes:
-400 BAD_REQUEST: taken username or bad password / bad request
-201 CREATED: account created
-			
-			Return format:
-JWT token as plain text on 201
+- --username: chosen username
+- --password: chosen password
 
-	/login:
-Auth. requested? NO
+    **Return codes** :
+
+- --400 BAD\_REQUEST: taken username or bad password / bad request
+
+- --201 CREATED: account created
+
+    **Return format:**
+
+- --JWT token as plain text on 201
+
+ /login:
+
+Auth. requested? **NO**
+
 Available methods: POST
 
-	POST: Login to account
+  **POST:** Login to account
 
-Parameters:
-username: account’s username
-password: account’s password
+**Parameters:**
 
-			Return codes:
-404 NOT_FOUND: invalid credentials
-400 BAD_REQUEST: bad request / error while generating JWT
-200 OK: successful login
-			
-			Return format:
-JWT token as plain text on 200
+- --username: account&#39;s username
+- --password: account&#39;s password
 
+    **Return codes** :
 
+- --404 NOT\_FOUND: invalid credentials
+- --400 BAD\_REQUEST: bad request / error while generating JWT
 
+- --200 OK: successful login
 
+    **Return format:**
+
+- --JWT token as plain text on 200
