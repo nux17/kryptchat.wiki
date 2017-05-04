@@ -1,3 +1,5 @@
+
+***
 # Kryptchat API routes
 
 All routes are using JSON as input and formatting responses as JSON.
@@ -50,6 +52,10 @@ Server&#39;s check if recipient is a sender&#39;s contact
 - read: boolean on read flag
 - message\_body: encrypted message
 
+
+***
+
+
 - /get-all-messages:
 
 Auth. requested? **YES**
@@ -77,6 +83,8 @@ Server&#39;s set read status of retrieved messages to TRUE
 - read: boolean on read flag
 - message\_body: encrypted message
 
+***
+
 ## Contacts
 
 - /requests:
@@ -90,7 +98,6 @@ Available methods: GET, POST
 **Return codes** :
 
 - 200 OK: Requests list
-
 
 
 **Return format:** JSON list
@@ -109,6 +116,8 @@ Available methods: GET, POST
 - 404 NON\_FOUND: contact not found
 - 200 OK: request sent
 
+***
+
 - /contacts:
 
 Auth. requested? **YES**
@@ -120,7 +129,6 @@ Available methods: GET, POST, DELETE
 **Return codes** :
 
 - 200 OK: Contacts list
-
 
 
 **Return format:** JSON list
@@ -155,6 +163,8 @@ Servers remove contact on both ways
 - 400 BAD\_REQUEST: users not friends
 - 200 OK: contact removed
 
+***
+
 ## RSA
 
 /rsa:
@@ -172,6 +182,8 @@ Available methods: POST
 **Return codes** :
 
 - 200 OK: RSA key updated
+
+***
 
 ## Auth
 
@@ -196,6 +208,8 @@ Available methods: POST
 **Return format:**
 
 - JWT token as plain text on 201
+
+***
 
 /login:
 
